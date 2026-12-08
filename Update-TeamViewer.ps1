@@ -1,11 +1,11 @@
 <#
-    Update TeamViewer (full client AND TeamViewer Host, EXE and MSI installs) - Datto RMM component
+    Update TeamViewer (full client AND TeamViewer Host, EXE and MSI installs)
     - Runs on Windows PowerShell 5.1, no extra modules needed
     - Auto-detects install folder, edition (Host / Full), architecture (x86 / x64) and install type (EXE / MSI)
     - Update-only: does nothing if TeamViewer is not installed
     - Success is judged by the file version on disk, not only by the installer exit code
 
-    Optional Datto component variables (they arrive as environment variables):
+    Optional RMM component variables (they arrive as environment variables):
       InstallLocation  (String)  : force a specific folder, e.g. C:\Program Files\TeamViewer
       TVEdition        (String)  : Auto (default) | Full | Host
       ForceUpdate      (Boolean) : "true" = reinstall even if the version looks current
@@ -116,7 +116,7 @@ function Get-UninstallEntries {
 function Find-TeamViewerDir {
     $candidates = New-Object 'System.Collections.Generic.List[object]'
 
-    # 0. Manual override from a Datto variable
+    # 0. Manual override from a RMM variable
     if (-not [string]::IsNullOrWhiteSpace($env:InstallLocation)) {
         $candidates.Add([pscustomobject]@{ Source = 'InstallLocation variable'; Dir = $env:InstallLocation.Trim().Trim('"') })
     }
