@@ -97,4 +97,5 @@ Example output:
 
 ## Disclaimer
 
+There might be a possibility that this scripts removes settings from the Host version, however from my own testing this has not been the case. 
 This script is not affiliated with or endorsed by TeamViewer. It is provided as is, without warranty. Test it in your own environment before deploying it.
